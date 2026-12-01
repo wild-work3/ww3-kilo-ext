@@ -9,7 +9,6 @@
 //	kilo-ext.exe <command> --data <dir> [--switch value ...]
 //
 //	call          协议本体：stdin 读一帧 invoke → 事件 + result → 退出（core 的调用方式）
-//	stdio         协议本体：JSONL RPC 循环直到 EOF（自测/调试）
 //	manifest      输出 manifest.json
 //	ping          控制面逐项自检
 //	accounts      列出账号（本渠道恒为那一个虚拟账号）
@@ -40,12 +39,13 @@ var dataDirGlobal string
 
 func main() {
 	app := cli.NewApp("kilo-ext", "Kilo AI 免费池渠道插件（免密匿名访问）", "call")
+	channelManifest := channel.Manifest()
+	app.SetManifestVersion(channelManifest.ID, channelManifest.Version,
+		channelManifest.Protocol.Min, channelManifest.Protocol.Max) // --version 自报身份（W3-57）
 
 	// ---- 协议本体 ----
 	cCall := app.Cmd("call", "协议本体：一次性执行一条 invoke（core 的调用方式）")
 	pCall := cCall.Str("data", "", "插件数据目录（缺省 $WW3_DATA，再缺省 exe 目录）")
-	cStdio := app.Cmd("stdio", "协议本体：JSONL RPC 循环直到 stdin EOF（自测/调试）")
-	pStdio := cStdio.Str("data", "", "插件数据目录")
 	cManifest := app.Cmd("manifest", "输出 manifest.json")
 	pManOut := cManifest.Str("out", "", "写到文件（缺省打到 stdout）")
 
@@ -75,8 +75,6 @@ func main() {
 	switch cmd.CmdName() {
 	case "call":
 		dataFlag = *pCall
-	case "stdio":
-		dataFlag = *pStdio
 	case "ping":
 		dataFlag = *nPing.data
 	case "accounts":
@@ -87,14 +85,19 @@ func main() {
 		dataFlag = *nChat.data
 	}
 	dataDirGlobal = cli.ResolveData(dataFlag)
-	channel.Log, _ = cli.NewLogger("kilo", cli.LogPath(dataDirGlobal, "kilo"))
-	if channel.Log != nil {
-		defer channel.Log.Close()
+	// manifest 是纯元数据命令（core/gateway 安装对表会跑它），不该为它建数据目录：
+	// core 调 `exe manifest` 时不带 --data，若这里无条件 NewLogger，日志会落到 exe 所在
+	// 目录（plugins/<id>/logs/），污染安装树（W3-58）。
+	if cmd.CmdName() != "manifest" {
+		channel.Log, _ = cli.NewLogger("kilo", cli.LogPath(dataDirGlobal, "kilo"))
+		if channel.Log != nil {
+			defer channel.Log.Close()
+		}
 	}
 
 	switch cmd.CmdName() {
-	case plugin.ModeCall, plugin.ModeStdio:
-		if err := channel.Serve(context.Background(), cmd.CmdName(), dataDirGlobal, os.Stdin, os.Stdout); err != nil {
+	case plugin.ModeCall:
+		if err := channel.Serve(context.Background(), dataDirGlobal, os.Stdin, os.Stdout); err != nil {
 			fail("%s 退出: %v", cmd.CmdName(), err)
 		}
 	case "manifest":

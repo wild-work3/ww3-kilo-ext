@@ -142,11 +142,25 @@ func (c *Client) ChatStream(ctx context.Context, body []byte) (io.ReadCloser, in
 	return NewIdleReader(resp.Body, c.idleTimeout()), resp.StatusCode, nil, nil
 }
 
-// FetchModels 拉取模型清单。
+// FetchModels 拉取模型清单并逐模型标注倍率。
+//
+// 免费池一律 0 倍率。Explicit=true 让面板显示「免费」而不是「未知」——
+// 这里确实知道它是 0，因为它根本不在计费面上（对齐旧版 FetchModelPricing）。
+// 静态兜底条目同样是免费池成员，同样标注。
+func (c *Client) FetchModels(ctx context.Context) []meta.ModelInfo {
+	ms := c.fetchModels(ctx)
+	yes := true
+	for i := range ms {
+		ms[i].Pricing = &meta.Pricing{Rate: 0, Explicit: &yes}
+	}
+	return ms
+}
+
+// fetchModels 拉取模型清单。
 //
 // 任何失败（网络/HTTP/空清单）都退回静态兜底且**不报错**：清单拉不到不该让渠道
 // 在面板里消失，也不该被当成账号故障——本渠道没有账号。
-func (c *Client) FetchModels(ctx context.Context) []meta.ModelInfo {
+func (c *Client) fetchModels(ctx context.Context) []meta.ModelInfo {
 	rows, err := c.fetchListing(ctx)
 	if err != nil || len(rows) == 0 {
 		return StaticModels()
