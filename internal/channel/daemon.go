@@ -44,7 +44,7 @@ func Manifest() meta.Manifest {
 		ID:              PluginID,
 		Name:            "Kilo 免费池（kilo）",
 		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "Kilo", Config: map[string]any{}}},
-		Version:         "1.0.0",
+		Version:         "1.0.1",
 		Protocol:        meta.ProtocolRng{Min: 1, Max: 1},
 		Execution: meta.Execution{
 			Control:      plugin.ModeCall,

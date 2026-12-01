@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "id": "kilo",
-  "kind": "channel",
   "model": "kilo/mock-flash",
   "live_model": "kilo/kilo-auto/free",
   "routes": [
