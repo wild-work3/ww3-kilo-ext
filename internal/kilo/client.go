@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
-	"wild-work3/kilo-ext/internal/protocol/authflow"
-	"wild-work3/kilo-ext/internal/protocol/errkind"
-	"wild-work3/kilo-ext/internal/protocol/meta"
+	"github.com/wild-work3/ww3-protocol/authflow"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/meta"
 )
 
 // Client 是 Kilo 免费池的上游客户端。

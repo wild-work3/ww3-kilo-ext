@@ -20,13 +20,13 @@ import (
 	"time"
 
 	"wild-work3/kilo-ext/internal/kilo"
-	"wild-work3/kilo-ext/internal/protocol/authflow"
-	"wild-work3/kilo-ext/internal/protocol/chat"
-	"wild-work3/kilo-ext/internal/protocol/cli"
-	"wild-work3/kilo-ext/internal/protocol/errkind"
-	"wild-work3/kilo-ext/internal/protocol/meta"
-	"wild-work3/kilo-ext/internal/protocol/plugin"
-	"wild-work3/kilo-ext/internal/protocol/stat"
+	"github.com/wild-work3/ww3-protocol/authflow"
+	"github.com/wild-work3/ww3-protocol/chat"
+	"github.com/wild-work3/ww3-protocol/cli"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/meta"
+	"github.com/wild-work3/ww3-protocol/plugin"
+	"github.com/wild-work3/ww3-protocol/stat"
 )
 
 // PluginID 是插件 ID（模型命名空间前缀同为 kilo）。
@@ -43,7 +43,9 @@ func Manifest() meta.Manifest {
 	return meta.Manifest{
 		ID:              PluginID,
 		Name:            "Kilo 免费池（kilo）",
-		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "Kilo", Config: map[string]any{}}},
+		// Free:true = 开箱即用的免费通道（W3-78）：匿名免密，装上插件就能用，
+		// 账号页不出「＋ Kilo」按钮（没有可添加的东西）。
+		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "Kilo", Config: map[string]any{}, Free: true}},
 		Version:         "1.0.1",
 		Protocol:        meta.ProtocolRng{Min: 1, Max: 1},
 		Execution: meta.Execution{

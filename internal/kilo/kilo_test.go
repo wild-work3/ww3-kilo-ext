@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"wild-work3/kilo-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // TestParseStreamSkipsCommentLines 验证排队保活注释行不会打断解析，

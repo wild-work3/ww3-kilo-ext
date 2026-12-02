@@ -3,8 +3,8 @@ package channel
 import (
 	"encoding/json"
 
-	"wild-work3/kilo-ext/internal/protocol/errkind"
-	"wild-work3/kilo-ext/internal/protocol/jsonl"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/jsonl"
 )
 
 // Raw 是协议层的 JSON 载荷。

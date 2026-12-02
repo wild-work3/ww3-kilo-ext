@@ -3,7 +3,7 @@ package kilo
 import (
 	"strings"
 
-	"wild-work3/kilo-ext/internal/protocol/meta"
+	"github.com/wild-work3/ww3-protocol/meta"
 )
 
 // 判定口径**只认上游声明**：清单行里 `isFree === true` 才算免费池

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"strings"
 
-	"wild-work3/kilo-ext/internal/protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/errkind"
 )
 
 // Error 是带分类的上游错误。

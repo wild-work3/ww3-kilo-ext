@@ -1,0 +1,43 @@
+{
+  "id": "kilo",
+  "name": "Kilo 免费池（kilo）",
+  "version": "1.0.1",
+  "protocol": {
+    "min": 1,
+    "max": 1
+  },
+  "execution": {
+    "control": "call",
+    "conversation": "call",
+    "max_workers": 4
+  },
+  "capabilities": {
+    "control": [
+      "models.list",
+      "config.schema",
+      "config.get",
+      "config.set",
+      "auth.methods",
+      "accounts.list",
+      "accounts.resource_detail",
+      "accounts.refresh",
+      "credits.get",
+      "stats.get",
+      "health.check",
+      "ping"
+    ],
+    "conversation": [
+      "chat.generate"
+    ]
+  },
+  "default_channels": [
+    {
+      "id": "kilo",
+      "name": "Kilo",
+      "free": true
+    }
+  ],
+  "icon": "kilo",
+  "color": "#6c5ce7",
+  "description": "Kilo AI 免费池渠道：免密匿名访问（无 Authorization/key/指纹头），服务范围由上游模型清单的 isFree 声明，模型前缀 kilo。"
+}

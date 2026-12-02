@@ -7,9 +7,9 @@ import (
 	"time"
 
 	"wild-work3/kilo-ext/internal/kilo"
-	"wild-work3/kilo-ext/internal/protocol/chat"
-	"wild-work3/kilo-ext/internal/protocol/errkind"
-	"wild-work3/kilo-ext/internal/protocol/plugin"
+	"github.com/wild-work3/ww3-protocol/chat"
+	"github.com/wild-work3/ww3-protocol/errkind"
+	"github.com/wild-work3/ww3-protocol/plugin"
 )
 
 // generate 是 chat.generate 的实现：解析请求 → 选账号 → 构造上游体 → 流式透传。
