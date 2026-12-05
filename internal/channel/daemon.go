@@ -7,7 +7,7 @@
 //   - 没有登录、没有 token 轮换、没有签到、没有积分；
 //   - 整池只有一个虚拟账号（kilo-anonymous），凭据不落盘，accounts.list 直接返回内存里那一条；
 //   - 因此**不声明** auth.begin/status/finish/cancel（面板不显示「登录」按钮），
-//     也不声明 accounts.checkin。
+//     也不声明 rewards.claim。
 package channel
 
 import (
@@ -37,16 +37,16 @@ var Log *cli.Logger
 
 // Manifest 返回插件清单。
 //
-// 能力表刻意不含 auth.begin/auth.status/auth.finish/auth.cancel/accounts.checkin：
+// 能力表刻意不含 auth.begin/auth.status/auth.finish/auth.cancel/rewards.claim：
 // 免费池没有登录态也没有签到活动，声明了只会让面板出现点不动的入口。
 func Manifest() meta.Manifest {
 	return meta.Manifest{
 		ID:              PluginID,
 		Name:            "Kilo 免费池（kilo）",
-		// Free:true = 开箱即用的免费通道（W3-78）：匿名免密，装上插件就能用，
+		// Anonymous:true = 开箱即用的免费通道（W3-78）：匿名免密，装上插件就能用，
 		// 账号页不出「＋ Kilo」按钮（没有可添加的东西）。
-		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "Kilo", Config: map[string]any{}, Free: true}},
-		Version:         "1.0.1",
+		DefaultChannels: []meta.DefaultChannel{{ID: PluginID, Name: "Kilo", Config: map[string]any{}, Anonymous: true}},
+		Version:         "1.0.2",
 		Protocol:        meta.ProtocolRng{Min: 1, Max: 1},
 		Execution: meta.Execution{
 			Control:      plugin.ModeCall,
